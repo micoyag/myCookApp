@@ -1,0 +1,12 @@
+[project]
+name = "mycookapp"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "google-genai>=1.73.1",
+    "python-dotenv>=1.2.2",
+    "streamlit>=1.56.0",
+    "watchdog>=6.0.0",
+]
