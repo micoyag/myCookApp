@@ -126,7 +126,7 @@ if api_key:
                             mime_type="audio/wav"
                         )
                         res = client.models.generate_content(
-                            model="gemini-3.1-flash-lite-preview",
+                            model="gemini-3.1-flash-lite",
                             contents=[
                                 "この音声から、食材の名前とその分量（あれば）をすべて抜き出して、日本語のカンマ区切りで教えて。余計な挨拶や説明は一切不要デス。例：鶏肉400g, 玉ねぎ1個",
                                 audio_part
@@ -189,7 +189,7 @@ if api_key:
                 prompt = f"食材:{input_data}\n条件:{common_conditions}" + instruction
 
                 response = client.models.generate_content(
-                    model="gemini-3.1-flash-lite-preview", 
+                    model="gemini-3.1-flash-lite", 
                     contents=[prompt],
                     config=types.GenerateContentConfig(temperature=target_temp,top_p=0.95) # Top-Pは言葉の選択肢を広げておく設定
                 )
@@ -274,7 +274,7 @@ if api_key:
                         f"【これまでの会話】\n{past_conversation}\n\n"
                         f"【最新の質問】\n{user_query}"
                     )
-                    res = client.models.generate_content(model="gemini-3.1-flash-lite-preview", contents=q_prompt)
+                    res = client.models.generate_content(model="gemini-3.1-flash-lite", contents=q_prompt)
                     answer = res.text
                     st.session_state.chat_history.append({"role": "assistant", "content": answer})
             st.rerun()
